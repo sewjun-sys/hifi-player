@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi-Fi Player v2.10.2 · JUN's Apps</title>
+<meta name="description" content="실버 알루미늄 감성과 아날로그 노브를 담은 Windows용 데스크톱 Hi-Fi 오디오 플레이어">
+<style>
+  :root {
+    --bg: #d9dde2;
+    --bg-grad: linear-gradient(180deg, #e7eaee 0%, #cfd4da 100%);
+    --panel: #f4f6f8;
+    --panel-alt: #e9edf1;
+    --line: #bec6d0;
+    --text: #1c2430;
+    --muted: #5a6778;
+    --blue: #1e63b8;
+    --blue-dark: #14498a;
+    --blue-soft: #dce8f8;
+    --lcd-bg: #0c1420;
+    --lcd-text: #45b3ff;
+    --shadow: 0 10px 30px rgba(20, 32, 48, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.top {
+    background: rgba(244, 246, 248, 0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header.top .wrap {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    font-size: 16px;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .brand small {
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  .back {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .back:hover { color: var(--blue); }
+
+  .hero {
+    padding: 52px 0 36px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--lcd-bg);
+    color: var(--lcd-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+    box-shadow: inset 0 0 0 1px rgba(69, 179, 255, 0.35);
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: #16202e;
+  }
+  .hero p.lead {
+    margin: 0 auto 28px;
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform .14s, background .14s, box-shadow .14s;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #2b74ce 0%, #1754a0 100%);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(23, 84, 160, 0.28);
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: linear-gradient(180deg, #337fd9 0%, #14498a 100%); }
+  .btn-sub {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 6px rgba(20, 32, 48, 0.06);
+  }
+  .btn-sub:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
+  .meta-note {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .shot-card {
+    margin: 28px auto 44px;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .shot-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #cbd2db;
+  }
+  .shot-cap {
+    margin: 10px 4px 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  section.block {
+    margin-bottom: 36px;
+  }
+  section.block h2 {
+    margin: 0 0 16px;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+    color: #1a2433;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .feat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .feat h3 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    color: var(--blue-dark);
+  }
+  .feat p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+
+  .guide {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .guide ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text);
+    font-size: 14.5px;
+  }
+  .guide li + li { margin-top: 8px; }
+
+  footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding: 22px 0 38px;
+    color: var(--muted);
+    font-size: 12.8px;
+    text-align: center;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">HI-FI PLAYER <small>v2.10.2</small></a>
+    <a class="back" href="https://sewjun-sys.github.io/">← JUN's Apps</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">WINDOWS · v2.10.2 · SILVER ALUMINUM</div>
+    <h1>HI-FI PLAYER</h1>
+    <p class="lead">
+      클래식 오디오 앰프의 아날로그 감성을 데스크톱에 그대로 담은 Windows용 Hi-Fi 오디오 플레이어입니다.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/sewjun-sys/hifi-player/releases/latest">
+        ⬇ Windows 버전 다운로드
+      </a>
+      <a class="btn btn-sub" href="https://github.com/sewjun-sys/hifi-player/releases">
+        전체 릴리스 보기
+      </a>
+    </div>
+    <div class="meta-note">테스트 배포 페이지 · GitHub Releases에서 압축파일(.zip)을 내려받아 실행할 수 있어요.</div>
+  </section>
+
+  <div class="shot-card">
+    <img src="preview.jpg" alt="Hi-Fi Player v2.10.2 실버 알루미늄 테마 실행 화면">
+    <div class="shot-cap">기본 테마: 실버 알루미늄 (Wharfedale Evo 4.2 System · Cabasse Abyss 출력 화면)</div>
+  </div>
+
+  <section class="block">
+    <h2>주요 기능</h2>
+    <div class="grid">
+      <div class="feat">
+        <h3>🎛️ 아날로그 노브 조작</h3>
+        <p>PLAY MODE(순차·랜덤·한곡·전체)와 VOLUME을 실제 오디오 기기처럼 로터리 노브로 조작해요.</p>
+      </div>
+      <div class="feat">
+        <h3>🔊 원본 그대로 출력</h3>
+        <p>음원 포맷과 샘플레이트, 출력 경로(Cabasse Abyss 등)를 한눈에 확인하고 재생해요.</p>
+      </div>
+      <div class="feat">
+        <h3>📂 플레이리스트 · 가사 · 스트림</h3>
+        <p>PLAYLIST·LYRICS·STREAM 탭과 폴더 추가, 즐겨찾기, 저장, Ctrl+F 통합 검색을 지원해요.</p>
+      </div>
+      <div class="feat">
+        <h3>🎨 다양한 테마</h3>
+        <p>실버 알루미늄 테마를 포함해 취향에 맞게 여러 테마로 바꿔 쓸 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>설치 및 실행 방법</h2>
+    <div class="guide">
+      <ol>
+        <li>위 <strong>Windows 버전 다운로드</strong> 버튼을 눌러 최신 릴리스의 <code>.zip</code> 파일을 내려받으세요.</li>
+        <li>원하는 폴더에 압축을 푼 뒤 실행 파일을 열어 주세요.</li>
+        <li>상단 출력 장치와 <strong>폴더 추가</strong>로 음악 폴더를 지정하면 바로 감상할 수 있어요.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 JUN · 개인이 취미로 만든 프로그램으로, 사용에 따른 문제는 책임지지 않습니다. ·
+    <a href="https://github.com/sewjun-sys/hifi-player">GitHub 저장소</a>
+  </div>
+</footer>
+
+</body>
+</html>
