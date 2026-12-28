@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JUN's Apps · Hi-Fi Player</title>
-<meta name="description" content="PC의 음악을 하이파이 오디오처럼 듣는 Windows용 음악 플레이어. 네트워크 앰프(DLNA) 출력, 휴대폰 리모컨, 인터넷 라디오 지원">
+<title>JUN's Apps · Hi-Fi 뮤직 플레이어</title>
+<meta name="description" content="PC의 음악을 하이파이 오디오처럼 듣는 음악 플레이어. Windows PC용과 안드로이드용. 네트워크 앰프(DLNA) 출력, 휴대폰 리모컨, 인터넷 라디오 지원">
 <style>
   :root {
     --bg: #0e0f13; --panel: #16181e; --line: #2a2e38; --text: #ece8e1; --soft: #cfcac1; --muted: #9a9eaa;
@@ -52,6 +52,16 @@
   .meta .v { text-align: right; }
   .note { font-size: 12.5px; color: var(--muted); margin: 0; }
 
+  .link { border-top: 1px solid var(--line); padding: 24px 28px 28px; }
+  .link h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.02em; }
+  .link > p { margin: 0 0 16px; color: var(--soft); }
+  .link table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .link th, .link td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-top: 1px solid var(--line); }
+  .link th { white-space: nowrap; color: var(--gold-hi); }
+  .link td { color: var(--soft); }
+  .link .note { margin: 14px 0 0; font-size: 14px; }
+  @media (max-width: 520px) { .link th, .link td { display: block; padding: 10px 0 0; } .link td { border-top: 0; padding: 2px 0 10px; } }
+
   details { border-top: 1px solid var(--line); }
   details summary { cursor: pointer; padding: 16px 28px; font-weight: 700; list-style: none; }
   details summary::-webkit-details-marker { display: none; }
@@ -81,13 +91,13 @@
 
 <main class="wrap">
   <section class="intro">
-    <h1>Hi-Fi Player</h1>
-    <p>PC에 있는 음악을 하이파이 오디오처럼 보고 듣고 조작하려고 직접 만든 Windows용 음악 플레이어입니다.</p>
+    <h1>Hi-Fi 뮤직 플레이어</h1>
+    <p>PC에 있는 음악을 하이파이 오디오처럼 보고 듣고 조작하려고 직접 만든 음악 플레이어입니다. Windows PC용과 안드로이드 휴대폰·태블릿·TV용이 있습니다.</p>
   </section>
 
   <article class="app" id="hifi-player">
     <img class="shot" src="hifi-player.webp" width="1897" height="1050"
-         alt="실버 알루미늄 테마의 Hi-Fi Player 전체화면: 가운데에 재생 정보, 재생 모드·볼륨 노브, 곡 목록이 있고 양옆에 스탠드 스피커가 서 있음">
+         alt="실버 알루미늄 테마의 Hi-Fi 뮤직 플레이어 전체화면: 가운데에 재생 정보, 재생 모드·볼륨 노브, 곡 목록이 있고 양옆에 스탠드 스피커가 서 있음">
     <div class="body">
       <div>
         <h2>PC 음악을 거실 앰프로</h2>
@@ -99,31 +109,49 @@
         <ul class="feats">
           <li><b>음악 · 영상 파일</b><span>MP3, FLAC, WAV, OGG, M4A 재생. MP4, MKV 같은 영상은 소리만 재생</span></li>
           <li><b>앰프 출력</b><span>DLNA 앰프 여러 대에 동시 출력, 지원하는 앰프는 곡 사이 끊김 없이 재생</span></li>
-          <li><b>휴대폰 리모컨</b><span>QR 코드로 접속, 앱 설치 필요 없음. "말로 하기"로 곡 찾기</span></li>
+          <li><b>휴대폰 리모컨</b><span>QR 코드로 접속하면 앱 없이 브라우저로도 조작. "말로 하기"로 곡 찾기</span></li>
           <li><b>인터넷 라디오</b><span>국내 방송과 해외 음악 채널, 원하는 방송 주소 추가</span></li>
           <li><b>가사 · 앨범아트</b><span>파일에 가사가 없으면 인터넷에서 찾아 표시</span></li>
           <li><b>Spotify · TIDAL</b><span>내 플레이리스트 보기와 PC 앱 재생 조작</span></li>
           <li><b>테마 6종</b><span>전체화면에서는 양옆에 우퍼가 움직이는 스피커 표시</span></li>
           <li><b>앰프 화면 · 수면 타이머</b><span>진공관 앰프 화면, 시간이 되면 서서히 줄이고 멈춤</span></li>
+          <li><b>안드로이드 앱</b><span>휴대폰 음악, PC 음악, 라디오를 휴대폰이나 네트워크 앰프로 재생. PC 플레이어 조작</span></li>
         </ul>
       </div>
 
       <aside class="side">
-        <a class="dl" href="https://github.com/sewjun-sys/hifi-player/releases/download/v2.10.3/HiFiMusicPlayer_v2.10.3.zip">
-          ⬇ Windows PC용<small>v2.10.3 · zip · 83MB</small>
+        <a class="dl" href="https://github.com/sewjun-sys/hifi-player/releases/download/v2.10.4/HiFiMusicPlayer_v2.10.4.zip">
+          ⬇ Windows PC용<small>v2.10.4 · zip · 83MB</small>
+        </a>
+        <a class="dl" href="https://github.com/sewjun-sys/hifi-player/releases/download/v2.10.4/HiFiPlayer_v1.4_android.apk">
+          ⬇ 안드로이드용<small>v1.4 · apk · 2.4MB</small>
         </a>
         <div class="meta">
-          <div><span class="k">버전</span><span class="v">2.10.3</span></div>
+          <div><span class="k">버전</span><span class="v">PC 2.10.4<br>안드로이드 1.4</span></div>
           <div><span class="k">업데이트</span><span class="v">2026-12-28</span></div>
           <div><span class="k">PC</span><span class="v">Windows 10 / 11 (64비트)</span></div>
-          <div><span class="k">선택</span><span class="v">DLNA 네트워크 앰프<br>휴대폰 (리모컨)</span></div>
+          <div><span class="k">휴대폰</span><span class="v">Android 8.0 이상<br>(아이폰 앱은 없음)</span></div>
+          <div><span class="k">선택</span><span class="v">DLNA 네트워크 앰프</span></div>
         </div>
         <p class="note">앰프가 없어도 PC 스피커로 쓸 수 있습니다. Spotify와 TIDAL은 각 회사의 상표이며, 이 프로그램은 두 회사와 관계가 없습니다.</p>
       </aside>
     </div>
 
+    <section class="link" id="together">
+      <h3>PC와 휴대폰을 함께 쓰면</h3>
+      <p>같은 와이파이에서 PC 프로그램의 📱 버튼을 누르고, 앱에서 QR 코드를 한 번 스캔하면 연결됩니다.</p>
+      <table>
+        <tr><th>PC 음악을 휴대폰에서 듣기</th><td>PC에 등록한 음악 폴더를 앱에서 열어 바로 재생합니다. 파일을 복사하거나 Windows 공유 폴더를 만들 필요가 없습니다.</td></tr>
+        <tr><th>휴대폰을 PC 리모컨으로</th><td>재생·멈춤, 곡 넘김, 위치 이동, 볼륨, 재생 모드를 조작하고 PC 재생목록에서 곡을 고릅니다.</td></tr>
+        <tr><th>폴더를 골라 PC에서 재생</th><td>앱에서 PC의 음악 폴더를 고르고 <b>PC에서 재생</b>을 누르면 PC나 PC에 연결된 앰프에서 나옵니다.</td></tr>
+        <tr><th>PC 소리 나올 곳 고르기</th><td>PC 스피커나 네트워크 앰프를 앱에서 고릅니다. 앰프는 여러 대를 함께 고를 수 있습니다.</td></tr>
+        <tr><th>휴대폰에서 앰프로 바로</th><td>앱의 <b>🔊 출력</b>에서 네트워크 앰프를 고르면 휴대폰에서 튼 음악이 앰프에서 나옵니다. 휴대폰 음악은 PC가 꺼져 있어도 됩니다.</td></tr>
+      </table>
+      <p class="note">앱에서 PC 음악을 보려면 PC 프로그램의 📱 창에서 음악 폴더를 먼저 등록하고, 프로그램을 켜 두어야 합니다. 휴대폰에서 앰프로 바로 재생할 때는 앰프를 한 대만 고를 수 있고, 앰프가 지원하지 않는 파일이나 라디오 방송은 나오지 않을 수 있습니다. 연결 내용은 암호화되지 않으니 집 와이파이에서 쓰세요. 아이폰은 앱이 없지만, 같은 QR 코드로 브라우저 리모컨을 쓸 수 있습니다.</p>
+    </section>
+
     <details>
-      <summary>설치 · 실행 방법</summary>
+      <summary>Windows PC 설치 · 실행 방법</summary>
       <div class="in">
         <ol>
           <li>위 <b>Windows PC용</b> 버튼으로 zip 파일을 받습니다.</li>
@@ -131,6 +159,19 @@
           <li><code>HiFiMusicPlayer</code> 폴더 안의 <code>HiFiMusicPlayer.exe</code>를 실행합니다. 폴더 안의 다른 파일도 필요하니 exe만 따로 옮기지 마세요.</li>
           <li>음악 파일이나 폴더를 창으로 끌어다 놓습니다.</li>
         </ol>
+      </div>
+    </details>
+    <details>
+      <summary>안드로이드 설치 · PC 연결 방법</summary>
+      <div class="in">
+        <img src="hifi-android.webp" width="720" height="994" alt="휴대폰에서 실행한 Hi-Fi 뮤직 플레이어: 재생 정보, 재생 버튼과 노브, 곡 목록, 아래쪽 메뉴" style="display:block;width:100%;max-width:300px;height:auto;border-radius:10px;margin:4px 0 14px">
+        <ol>
+          <li>휴대폰에서 위 <b>안드로이드용</b> 버튼을 눌러 apk 파일을 받습니다.</li>
+          <li>받은 파일을 누르고, "출처를 알 수 없는 앱" 안내가 나오면 그 앱(크롬, 내 파일 등)에 <b>설치 허용</b>을 켭니다. 플레이스토어 앱이 아니라서 처음 한 번 필요합니다.</li>
+          <li>휴대폰에 있는 음악을 들으려면 <b>음악 파일 접근</b>을 허용합니다.</li>
+          <li>PC 음악을 듣거나 PC를 조작하려면 PC 프로그램의 📱 버튼을 눌러 나오는 QR 코드를 앱에서 스캔합니다. 휴대폰과 PC가 같은 와이파이에 있어야 합니다.</li>
+        </ol>
+        <p style="margin:10px 0 0">안드로이드 태블릿과 TV에도 같은 파일을 설치합니다. 카메라가 없는 TV에서는 QR 코드 대신 주소를 입력해 연결합니다.</p>
       </div>
     </details>
     <details>
@@ -174,20 +215,6 @@
       <div class="in">
         설정과 재생목록은 <code>C:\Users\사용자이름\.hifi_player</code> 폴더에 저장됩니다.
         새 버전으로 바꿀 때 프로그램 폴더만 새로 풀면 설정은 그대로 남습니다.
-      </div>
-    </details>
-    <details>
-      <summary>업데이트 내역</summary>
-      <div class="in">
-        <ul>
-          <li><b>v2.10.3</b> (2026-12-28): 첫 공개 버전</li>
-          <li><b>v2.10</b> (2026-12-17): 음악서버 접속 주소와 인증서 설정, 사용자 관리</li>
-          <li><b>v2.8 ~ 2.9</b> (2026-12-16): 집 밖에서 브라우저로 듣는 음악서버, ID 로그인</li>
-          <li><b>v2.7</b> (2026-11-28): 휴대폰 리모컨 "말로 하기"</li>
-          <li><b>v2.6</b> (2026-11-26): 인터넷 라디오</li>
-          <li><b>v1.0</b> (2026-11-21): 첫 버전</li>
-        </ul>
-        <p style="margin:10px 0 0">지난 버전은 <a href="https://github.com/sewjun-sys/hifi-player/releases">릴리스 목록</a>에서 받을 수 있습니다.</p>
       </div>
     </details>
   </article>
